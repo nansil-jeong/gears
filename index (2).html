@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>초등 5학년 기어(톱니바퀴) 실험실</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 커스텀 슬라이더 스타일 (태블릿 터치 최적화) */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 10px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+        .mission-badge-pop {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col select-none">
+
+    <!-- 상단 헤더 & 미션 바 -->
+    <header class="bg-white border-b border-slate-200 px-4 py-3 shadow-sm sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+                    <!-- 기어 아이콘 SVG -->
+                    <svg class="w-6 h-6 animate-spin" style="animation-duration: 8s;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">기어(톱니바퀴) 실험실</h1>
+                    <p class="text-xs text-slate-500">기어의 원리를 탐구하고 시계를 조립해 봐요!</p>
+                </div>
+            </div>
+
+            <!-- 상단 모드 전환 탭 -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-2xl">
+                <button onclick="switchMode('lab')" id="tab-lab" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-sm">
+                    🧪 1단계: 기어 실험실
+                </button>
+                <button onclick="switchMode('clock')" id="tab-clock" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 opacity-60 cursor-not-allowed">
+                    🔒 2단계: 시계 조립
+                </button>
+                <button onclick="switchMode('fan')" id="tab-fan" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 opacity-60 cursor-not-allowed">
+                    🔒 3단계: 선풍기
+                </button>
+                <button onclick="switchMode('crane')" id="tab-crane" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 opacity-60 cursor-not-allowed">
+                    🔒 4단계: 크레인
+                </button>
+                <button onclick="switchMode('bike')" id="tab-bike" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 opacity-60 cursor-not-allowed">
+                    🔒 5단계: 자전거
+                </button>
+                <button onclick="switchMode('door')" id="tab-door" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 opacity-60 cursor-not-allowed">
+                    🔒 6단계: 자동문
+                </button>
+                <button onclick="switchMode('steering')" id="tab-steering" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 opacity-60 cursor-not-allowed">
+                    🔒 7단계: 자동차 핸들
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 잠금 안내 토스트 메시지 -->
+    <div id="lock-toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-lg transition-all">
+        🔒 이전 단계 미션을 먼저 성공해야 열립니다!
+    </div>
+
+    <script>
+        const STAGE_ORDER = ['lab', 'clock', 'fan', 'crane', 'bike', 'door', 'steering'];
+        const STAGE_LABELS = {
+            lab: '🧪 1단계: 기어 실험실',
+            clock: '🕰️ 2단계: 시계 조립',
+            fan: '🌀 3단계: 선풍기',
+            crane: '🏗️ 4단계: 크레인',
+            bike: '🚲 5단계: 자전거',
+            door: '🚪 6단계: 자동문',
+            steering: '🚗 7단계: 자동차 핸들'
+        };
+        let unlockedStageIndex = 0; // 0: lab만 열림
+        const completedStages = new Set();
+
+        window.updateTabUI = function() {
+            STAGE_ORDER.forEach((m, idx) => {
+                const tab = document.getElementById('tab-' + m);
+                if (!tab) return;
+                const isLocked = idx > unlockedStageIndex;
+                const isDone = completedStages.has(m);
+                const isActive = (typeof currentMode !== 'undefined' ? currentMode : 'lab') === m;
+
+                if (isLocked) {
+                    tab.textContent = '🔒 ' + STAGE_LABELS[m].replace(/^[^\s]+\s/, '');
+                    tab.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-400 opacity-60 cursor-not-allowed';
+                } else {
+                    tab.textContent = (isDone ? '✅ ' : '') + STAGE_LABELS[m];
+                    if (isActive) {
+                        tab.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-sm';
+                    } else {
+                        tab.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+                    }
+                }
+            });
+        };
+
+        window.unlockNextStage = function(completedMode) {
+            completedStages.add(completedMode);
+            const idx = STAGE_ORDER.indexOf(completedMode);
+            if (idx >= 0 && idx + 1 > unlockedStageIndex && idx + 1 < STAGE_ORDER.length) {
+                unlockedStageIndex = idx + 1;
+            }
+            updateTabUI();
+        };
+
+        // 상단 탭 전환 함수 (전역 스코프 보장)
+        window.switchMode = function(mode) {
+            const targetIdx = STAGE_ORDER.indexOf(mode);
+            if (targetIdx > unlockedStageIndex) {
+                const toast = document.getElementById('lock-toast');
+                if (toast) {
+                    toast.classList.remove('hidden');
+                    clearTimeout(window._toastTimer);
+                    window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+                }
+                return;
+            }
+            if (typeof currentMode !== 'undefined') {
+                currentMode = mode;
+            }
+            STAGE_ORDER.forEach(m => {
+                const view = document.getElementById('view-' + m);
+                if (view) {
+                    if (m === mode) view.classList.remove('hidden');
+                    else view.classList.add('hidden');
+                }
+            });
+            updateTabUI();
+            if (typeof resizeCanvases === 'function') {
+                resizeCanvases();
+            }
+        };
+    </script>
+
+    <!-- ========================================== -->
+    <!-- 1단계: 기어 실험실 뷰                       -->
+    <!-- ========================================== -->
+    <main id="view-lab" class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+
+        <!-- 1단계 미션 배너 -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-blue-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl">🧪</span>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base sm:text-lg">1단계 미션: 회전 방향 맞추기</h2>
+                    <p class="text-sm text-slate-600">기어 개수를 <strong>3개</strong>로 늘려 1번 기어와 마지막 기어가 <strong>같은 방향</strong>으로 돌게 만들어 보세요!</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+                <span id="lab-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">미션 진행 중...</span>
+                <button onclick="switchMode('clock')" id="btn-next-lab" class="hidden px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-sm">2단계로 이동 →</button>
+            </div>
+        </div>
+
+        <!-- 시뮬레이션 캔버스 영역 -->
+        <div class="relative bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+            <div id="canvas-container" class="w-full h-[300px] sm:h-[360px] md:h-[400px] relative bg-gradient-to-b from-slate-50 to-slate-100/70">
+                <canvas id="gearCanvas" class="w-full h-full block"></canvas>
+
+                <!-- 우측 상단 범례 -->
+                <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-600 shadow-sm pointer-events-none">
+                    <span class="font-bold text-blue-600">1번 기어</span> = 모터(힘을 주는 기어)
+                </div>
+            </div>
+
+            <!-- 모터(1번 기어) & 재생 컨트롤 바 -->
+            <div class="bg-white border-t border-slate-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="togglePlay()" id="btn-play" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-sm flex items-center gap-1.5 shadow-sm transition-all">
+                        <span id="play-icon">⏸</span>
+                        <span id="play-text">일시정지</span>
+                    </button>
+
+                    <button onclick="toggleDirection()" id="btn-dir" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-bold text-sm flex items-center gap-1.5 transition-all">
+                        <span id="dir-icon" class="text-base">↻</span>
+                        <span id="dir-text">시계 방향</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3 flex-1 min-w-[220px] max-w-sm bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+                    <span class="text-xs sm:text-sm font-bold text-slate-700 whitespace-nowrap">모터 속도</span>
+                    <input type="range" id="motor-rpm-slider" min="10" max="60" step="5" value="20" oninput="updateMotorRPM(this.value)" class="w-full">
+                    <span id="motor-rpm-val" class="text-sm font-extrabold text-blue-600 whitespace-nowrap w-16 text-right">20 RPM</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                    <span class="text-xs font-bold text-slate-500 px-2">기어 개수</span>
+                    <button onclick="setGearCount(2)" id="count-2" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all bg-white text-blue-600 shadow-sm">2개</button>
+                    <button onclick="setGearCount(3)" id="count-3" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900">3개</button>
+                    <button onclick="setGearCount(4)" id="count-4" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900">4개</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 각 기어별 톱니 수(크기) 조절 카드 영역 -->
+        <div id="gear-controls" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 2단계: 시계 조립하기 뷰                    -->
+    <!-- ========================================== -->
+    <main id="view-clock" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-blue-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl">🕰️</span>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base sm:text-lg">시계 조립 미션: 12 대 1 감속</h2>
+                    <p class="text-sm text-slate-600">분침(1번)이 12바퀴 돌 때 시침(3번)이 1바퀴 돌도록 기어를 조립해 보세요!</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+                <span id="clock-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">조립 중...</span>
+                <button onclick="showClockHint()" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200">💡 힌트</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 flex flex-col items-center">
+                <h3 class="font-bold text-sm text-slate-700 mb-2">시계 앞면 (분침: 파랑 / 시침: 빨강)</h3>
+                <div id="clock-face-container" class="w-full h-[240px] relative">
+                    <canvas id="clockFaceCanvas" class="w-full h-full block"></canvas>
+                </div>
+                <div class="mt-2 text-xs font-bold text-slate-600">현재 감속비: <span id="ratio-text" class="text-blue-600">기어를 모두 끼워주세요</span></div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-bold text-sm text-slate-700">기어 조립판 (아래 부품함에서 기어를 고른 뒤 축을 터치하세요)</h3>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="toggleClockPlay()" id="btn-clock-play" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white">⏸ 일시정지</button>
+                        <button onclick="resetClock()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">↺ 초기화</button>
+                        <div class="flex bg-slate-100 p-0.5 rounded-lg">
+                            <button onclick="setClockSpeed(1)" id="speed-1" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-sm">1x</button>
+                            <button onclick="setClockSpeed(10)" id="speed-10" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">10x</button>
+                            <button onclick="setClockSpeed(60)" id="speed-60" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">60x</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="clock-gear-container" class="w-full h-[220px] bg-slate-50 rounded-2xl border border-slate-200 relative">
+                    <canvas id="clockGearCanvas" class="w-full h-full block cursor-pointer"></canvas>
+                </div>
+                <div class="mt-3 flex items-center justify-between">
+                    <span id="selected-part-label" class="text-xs font-bold text-blue-600">부품함에서 기어를 선택하세요</span>
+                </div>
+                <div id="parts-bin" class="grid grid-cols-5 gap-2 mt-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 3단계: 선풍기 (속도 높이기) 뷰             -->
+    <!-- ========================================== -->
+    <main id="view-fan" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-cyan-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl">🌀</span>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base sm:text-lg">선풍기 미션: 속도 3배 이상 높이기</h2>
+                    <p class="text-sm text-slate-600">손잡이(1번)를 돌려 선풍기 날개(2번)가 3배 이상 빠르게 돌게 만들어 보세요!</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+                <span id="fan-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">조립 중...</span>
+                <button onclick="showHint('fan')" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200">💡 힌트</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 flex flex-col items-center">
+                <h3 class="font-bold text-sm text-slate-700 mb-2">선풍기 작동 화면</h3>
+                <div id="fan-face-container" class="w-full h-[240px] relative">
+                    <canvas id="fanFaceCanvas" class="w-full h-full block"></canvas>
+                </div>
+                <div class="mt-2 text-xs font-bold text-slate-600">현재 속도비: <span id="fan-ratio-text" class="text-cyan-600">기어를 모두 끼워주세요</span></div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-bold text-sm text-slate-700">기어 조립판</h3>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="toggleFanPlay()" id="btn-fan-play" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white">⏸ 일시정지</button>
+                        <button onclick="resetFan()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">↺ 초기화</button>
+                    </div>
+                </div>
+                <div id="fan-gear-container" class="w-full h-[220px] bg-slate-50 rounded-2xl border border-slate-200 relative">
+                    <canvas id="fanGearCanvas" class="w-full h-full block cursor-pointer"></canvas>
+                </div>
+                <div class="mt-3">
+                    <span id="fan-selected-label" class="text-xs font-bold text-blue-600">부품함에서 기어를 선택하세요</span>
+                </div>
+                <div id="fan-parts-bin" class="grid grid-cols-5 gap-2 mt-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 4단계: 크레인 (무거운 짐 들기) 뷰          -->
+    <!-- ========================================== -->
+    <main id="view-crane" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-amber-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl">🏗️</span>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base sm:text-lg">크레인 미션: 힘 3배 이상 키우기</h2>
+                    <p class="text-sm text-slate-600">모터(1번)의 힘을 3배 이상 키워 100kg 무거운 상자를 들어 올려 보세요!</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+                <span id="crane-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500">조립 중...</span>
+                <button onclick="showHint('crane')" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200">💡 힌트</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 flex flex-col items-center">
+                <h3 class="font-bold text-sm text-slate-700 mb-2">크레인 작동 화면</h3>
+                <div id="crane-face-container" class="w-full h-[240px] relative">
+                    <canvas id="craneFaceCanvas" class="w-full h-full block"></canvas>
+                </div>
+                <div class="mt-2 text-xs font-bold text-slate-600">현재 힘 비율: <span id="crane-ratio-text" class="text-amber-600">기어를 모두 끼워주세요</span></div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-bold text-sm text-slate-700">기어 조립판</h3>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="toggleCranePlay()" id="btn-crane-play" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white">⏸ 일시정지</button>
+                        <button onclick="resetCrane()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">↺ 초기화</button>
+                    </div>
+                </div>
+                <div id="crane-gear-container" class="w-full h-[220px] bg-slate-50 rounded-2xl border border-slate-200 relative">
+                    <canvas id="craneGearCanvas" class="w-full h-full block cursor-pointer"></canvas>
+                </div>
+                <div class="mt-3">
+                    <span id="crane-selected-label" class="text-xs font-bold text-blue-600">부품함에서 기어를 선택하세요</span>
+                </div>
+                <div id="crane-parts-bin" class="grid grid-cols-5 gap-2 mt-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 힌트 모달 -->
+    <div id="hint-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <h3 id="hint-modal-title" class="text-lg font-bold text-slate-900 mb-3">힌트</h3>
+            <p id="hint-modal-body" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+            <button onclick="closeClockHint()" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">확인했어요!</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 5단계: 자전거 기어 변환 뷰                  -->
+    <!-- ========================================== -->
+    <main id="view-bike" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+        <!-- 원리 안내 배너 -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-teal-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl">🚲</span>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base sm:text-lg">자전거 기어 변환: 평지 vs 오르막</h2>
+                    <p class="text-sm text-slate-600">
+                        <strong class="text-blue-600">페달(앞 기어)</strong>과 <strong class="text-teal-600">뒷바퀴(뒤 기어)</strong> 크기를 바꿔보며 언제 더 쉽게 달릴 수 있는지 확인해 보세요!
+                    </p>
+                </div>
+            </div>
+            <span id="bike-status-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 self-end sm:self-center">
+                ⚡ 평지 고속 주행에 유리!
+            </span>
+        </div>
+
+        <!-- 자전거 시뮬레이션 캔버스 -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+            <div id="bike-canvas-container" class="w-full h-[300px] sm:h-[340px] relative bg-gradient-to-b from-sky-50 to-slate-100/70">
+                <canvas id="bikeCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- 태블릿 최적화 컨트롤 바 -->
+            <div class="bg-white border-t border-slate-200 p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+                <!-- 지형 선택 -->
+                <div class="flex items-center justify-between gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                    <span class="text-xs sm:text-sm font-bold text-slate-600 px-2 whitespace-nowrap">도로 상태</span>
+                    <div class="flex gap-1.5 flex-1">
+                        <button onclick="setBikeTerrain('flat')" id="terrain-flat" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-teal-600 shadow-sm">🛣️ 평지</button>
+                        <button onclick="setBikeTerrain('hill')" id="terrain-hill" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">⛰️ 오르막</button>
+                    </div>
+                </div>
+
+                <!-- 페달(앞 기어) 선택 -->
+                <div class="flex items-center justify-between gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                    <span class="text-xs sm:text-sm font-bold text-blue-700 px-2 whitespace-nowrap">페달(앞)</span>
+                    <div class="flex gap-1.5 flex-1">
+                        <button onclick="setBikeFront(24)" id="bike-front-24" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">작은 기어</button>
+                        <button onclick="setBikeFront(48)" id="bike-front-48" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-sm">큰 기어</button>
+                    </div>
+                </div>
+
+                <!-- 뒷바퀴(뒤 기어) 선택 -->
+                <div class="flex items-center justify-between gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                    <span class="text-xs sm:text-sm font-bold text-teal-700 px-2 whitespace-nowrap">뒷바퀴(뒤)</span>
+                    <div class="flex gap-1.5 flex-1">
+                        <button onclick="setBikeRear(12)" id="bike-rear-12" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-teal-600 shadow-sm">작은 기어</button>
+                        <button onclick="setBikeRear(36)" id="bike-rear-36" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">큰 기어</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 관찰 포인트 안내 -->
+        <div id="bike-tip-box" class="bg-teal-50/70 rounded-2xl p-3.5 border border-teal-100 text-xs sm:text-sm text-teal-900 flex flex-wrap items-center justify-between gap-2">
+            <span>💡 <strong>핵심 원리:</strong> <strong>평지</strong>에서는 <u>큰 앞기어 + 작은 뒷기어</u>가 빠르고, <strong>오르막</strong>에서는 <u>작은 앞기어 + 큰 뒷기어</u>가 힘이 세서 쉽게 올라가요!</span>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 6단계: 자동문 (랙과 피니언) 뷰              -->
+    <!-- ========================================== -->
+    <main id="view-door" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+        <!-- 원리 안내 배너 -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-indigo-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl">🚪</span>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base sm:text-lg">6단계 미션: 가장 빠르게 열리는 자동문 만들기</h2>
+                    <p class="text-sm text-slate-600">
+                        문을 <strong class="text-indigo-600">가장 빠르게</strong> 열려면 어떤 크기의 피니언 기어를 써야 할까요? 기어를 고르고 <strong class="text-indigo-600">문 열기</strong>를 눌러보세요!
+                    </p>
+                </div>
+            </div>
+            <span id="door-status-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 self-end sm:self-center">
+                정지 상태
+            </span>
+        </div>
+
+        <!-- 자동문 시뮬레이션 캔버스 -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+            <div id="door-canvas-container" class="w-full h-[300px] sm:h-[340px] relative bg-gradient-to-b from-slate-50 to-slate-100/70">
+                <canvas id="doorCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- 태블릿 최적화 컨트롤 바 -->
+            <div class="bg-white border-t border-slate-200 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                <!-- 문 열기 / 정지 / 문 닫기 버튼 -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 flex-1">
+                    <button onclick="setDoorAction(1)" id="btn-door-open" class="py-3.5 px-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        <span>🔓</span> 문 열기 (↻)
+                    </button>
+                    <button onclick="setDoorAction(0)" id="btn-door-stop" class="py-3.5 px-3 rounded-2xl bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-800 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5">
+                        <span>⏹</span> 정지
+                    </button>
+                    <button onclick="setDoorAction(-1)" id="btn-door-close" class="py-3.5 px-3 rounded-2xl bg-rose-500 hover:bg-rose-600 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        <span>🔒</span> 문 닫기 (↺)
+                    </button>
+                </div>
+
+                <!-- 피니언 크기 선택 -->
+                <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                    <span class="text-xs sm:text-sm font-bold text-slate-600 px-2 whitespace-nowrap">피니언 크기</span>
+                    <button onclick="setDoorPinion(10)" id="pinion-10" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">소 (10)</button>
+                    <button onclick="setDoorPinion(16)" id="pinion-16" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-sm">중 (16)</button>
+                    <button onclick="setDoorPinion(24)" id="pinion-24" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">대 (24)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 관찰 포인트 안내 -->
+        <div class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-100 text-xs sm:text-sm text-indigo-900 flex flex-wrap items-center justify-between gap-2">
+            <span>💡 <strong>관찰 포인트:</strong> 피니언(둥근 기어)이 클수록 한 바퀴 돌 때 문이 더 빠르게 열리고 닫힙니다!</span>
+            <span id="door-speed-info" class="font-bold text-indigo-700">현재 피니언: 톱니 16개 (보통 속도)</span>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 7단계: 자동차 조향장치 (랙과 피니언) 뷰      -->
+    <!-- ========================================== -->
+    <main id="view-steering" class="hidden flex-1 max-w-6xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+        <!-- 원리 안내 배너 -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-emerald-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl sm:text-3xl">🚗</span>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-base sm:text-lg">자동차 핸들(조향장치): 회전 운동 → 바퀴 방향 전환</h2>
+                    <p class="text-sm text-slate-600">
+                        운전자가 <strong class="text-emerald-600">핸들(피니언)</strong>을 돌리면 <strong class="text-amber-600">랙(일자 기어)</strong>이 좌우로 밀리면서 양쪽 앞바퀴의 방향을 바꿔요!
+                    </p>
+                </div>
+            </div>
+            <span id="steering-status-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 self-end sm:self-center">
+                ⬆ 직진 상태
+            </span>
+        </div>
+
+        <!-- 자동차 조향장치 시뮬레이션 캔버스 -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+            <div id="steering-canvas-container" class="w-full h-[320px] sm:h-[360px] relative bg-gradient-to-b from-slate-50 to-slate-100/70">
+                <canvas id="steeringCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- 태블릿 최적화 컨트롤 바 -->
+            <div class="bg-white border-t border-slate-200 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                <!-- 좌회전 / 직진 / 우회전 빠른 버튼 -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 flex-1">
+                    <button onclick="setSteeringValue(-1)" class="py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        <span>↰</span> 좌회전
+                    </button>
+                    <button onclick="setSteeringValue(0)" class="py-3 px-3 rounded-2xl bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-800 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5">
+                        <span>⬆</span> 직진
+                    </button>
+                    <button onclick="setSteeringValue(1)" class="py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        <span>↱</span> 우회전
+                    </button>
+                </div>
+
+                <!-- 핸들 각도 조절 슬라이더 -->
+                <div class="flex items-center gap-3 flex-1 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200">
+                    <span class="text-xs sm:text-sm font-bold text-slate-700 whitespace-nowrap">핸들 돌리기</span>
+                    <input type="range" id="steering-slider" min="-1" max="1" step="0.05" value="0" oninput="setSteeringValue(this.value)" class="w-full">
+                    <span id="steering-angle-val" class="text-xs sm:text-sm font-extrabold text-emerald-600 whitespace-nowrap w-14 text-right">0°</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. 전역 상태 관리
+        // ==========================================
+        let currentMode = 'lab';
+
+        // 1단계: 기어 실험실 상태
+        const labState = {
+            isPlaying: true,
+            direction: 1, // 1: 시계, -1: 반시계
+            motorRPM: 20,
+            gearCount: 2,
+            gears: [
+                { teeth: 16, angle: 0, color: { fill: '#3b82f6', stroke: '#1d4ed8', light: '#dbeafe' } },
+                { teeth: 32, angle: 0, color: { fill: '#10b981', stroke: '#047857', light: '#d1fae5' } },
+                { teeth: 16, angle: 0, color: { fill: '#f59e0b', stroke: '#b45309', light: '#fef3c7' } },
+                { teeth: 24, angle: 0, color: { fill: '#8b5cf6', stroke: '#6d28d9', light: '#ede9fe' } }
+            ]
+        };
+
+        const gearCanvas = document.getElementById('gearCanvas');
+        const gearCtx = gearCanvas.getContext('2d');
+
+        // 2단계: 시계 조립 상태
+        const clockState = {
+            isPlaying: true,
+            speed: 1,
+            selectedPart: null,
+            slots: [null, null, null], // [분침축, 중간축, 시침축]
+            angles: [0, 0, 0],
+            minuteAngle: 0,
+            hourAngle: 0
+        };
+        const clockFaceCanvas = document.getElementById('clockFaceCanvas');
+        const clockFaceCtx = clockFaceCanvas.getContext('2d');
+        const clockGearCanvas = document.getElementById('clockGearCanvas');
+        const clockGearCtx = clockGearCanvas.getContext('2d');
+
+        // 3단계: 선풍기 상태
+        const fanState = {
+            isPlaying: true,
+            selectedPart: null,
+            slots: [null, null],
+            angles: [0, 0],
+            bladeAngle: 0
+        };
+        const fanFaceCanvas = document.getElementById('fanFaceCanvas');
+        const fanFaceCtx = fanFaceCanvas.getContext('2d');
+        const fanGearCanvas = document.getElementById('fanGearCanvas');
+        const fanGearCtx = fanGearCanvas.getContext('2d');
+
+        // 4단계: 크레인 상태
+        const craneState = {
+            isPlaying: true,
+            selectedPart: null,
+            slots: [null, null],
+            angles: [0, 0],
+            liftProgress: 0
+        };
+        const craneFaceCanvas = document.getElementById('craneFaceCanvas');
+        const craneFaceCtx = craneFaceCanvas.getContext('2d');
+        const craneGearCanvas = document.getElementById('craneGearCanvas');
+        const craneGearCtx = craneGearCanvas.getContext('2d');
+
+        // 5단계: 자전거 기어 변환 상태
+        const bikeState = {
+            terrain: 'flat', // 'flat' | 'hill'
+            frontTeeth: 48,  // 24 | 48
+            rearTeeth: 12,   // 12 | 36
+            frontAngle: 0,
+            rearAngle: 0
+        };
+        const bikeCanvas = document.getElementById('bikeCanvas');
+        const bikeCtx = bikeCanvas.getContext('2d');
+
+        // 6단계: 자동문 (랙과 피니언) 상태
+        const doorState = {
+            pinionTeeth: 16,
+            direction: 0,
+            pinionAngle: 0,
+            doorProgress: 0
+        };
+        const doorCanvas = document.getElementById('doorCanvas');
+        const doorCtx = doorCanvas.getContext('2d');
+
+        // 6단계: 자동차 조향장치 상태
+        const steeringState = {
+            value: 0
+        };
+        const steeringCanvas = document.getElementById('steeringCanvas');
+        const steeringCtx = steeringCanvas.getContext('2d');
+
+        // ==========================================
+        // 2. 캔버스 리사이즈
+        // ==========================================
+        function resizeCanvases() {
+            const pairs = [
+                ['canvas-container', gearCanvas, gearCtx],
+                ['clock-face-container', clockFaceCanvas, clockFaceCtx],
+                ['clock-gear-container', clockGearCanvas, clockGearCtx],
+                ['fan-face-container', fanFaceCanvas, fanFaceCtx],
+                ['fan-gear-container', fanGearCanvas, fanGearCtx],
+                ['crane-face-container', craneFaceCanvas, craneFaceCtx],
+                ['crane-gear-container', craneGearCanvas, craneGearCtx],
+                ['bike-canvas-container', bikeCanvas, bikeCtx],
+                ['door-canvas-container', doorCanvas, doorCtx],
+                ['steering-canvas-container', steeringCanvas, steeringCtx]
+            ];
+            pairs.forEach(([cid, cvs, c]) => {
+                const container = document.getElementById(cid);
+                if (!container || !cvs || container.clientWidth === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                cvs.width = container.clientWidth * dpr;
+                cvs.height = container.clientHeight * dpr;
+                c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            });
+        }
+        window.addEventListener('resize', resizeCanvases);
+
+        // ==========================================
+        // 4-4. 5단계: 자전거 기어 변환 로직
+        // ==========================================
+        function setBikeTerrain(t) {
+            bikeState.terrain = t;
+            ['flat', 'hill'].forEach(mode => {
+                const btn = document.getElementById(`terrain-${mode}`);
+                btn.className = mode === t
+                    ? 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-teal-600 shadow-sm'
+                    : 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+            });
+            updateBikeStatus();
+        }
+
+        function setBikeFront(teeth) {
+            bikeState.frontTeeth = teeth;
+            [24, 48].forEach(t => {
+                const btn = document.getElementById(`bike-front-${t}`);
+                btn.className = t === teeth
+                    ? 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-sm'
+                    : 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+            });
+            updateBikeStatus();
+        }
+
+        function setBikeRear(teeth) {
+            bikeState.rearTeeth = teeth;
+            [12, 36].forEach(t => {
+                const btn = document.getElementById(`bike-rear-${t}`);
+                btn.className = t === teeth
+                    ? 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-teal-600 shadow-sm'
+                    : 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+            });
+            updateBikeStatus();
+        }
+
+        function updateBikeStatus() {
+            const badge = document.getElementById('bike-status-badge');
+            const ratio = bikeState.frontTeeth / bikeState.rearTeeth; // 크면 속도형, 작으면 힘형
+
+            if (bikeState.terrain === 'flat') {
+                if (ratio >= 2) {
+                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
+                    badge.textContent = '⚡ 평지 고속 주행 최고! (오르막도 정복해 보세요)';
+                } else {
+                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700';
+                    badge.textContent = '🐢 페달은 가볍지만 평지에선 조금 느려요';
+                }
+            } else {
+                if (ratio < 1) {
+                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mission-badge-pop';
+                    badge.textContent = '🎉 오르막 정복 성공! (6단계 열림)';
+                    unlockNextStage('bike');
+                } else {
+                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
+                    badge.textContent = '💦 오르막에서 너무 무거워요! (기어를 낮추세요)';
+                }
+            }
+        }
+
+        function drawBikeSimulation() {
+            const w = bikeCanvas.clientWidth;
+            const h = bikeCanvas.clientHeight;
+            if (w === 0) return;
+            bikeCtx.clearRect(0, 0, w, h);
+
+            const cx = w / 2;
+            const cy = h * 0.56;
+            const slopeAngle = bikeState.terrain === 'hill' ? -0.22 : 0;
+
+            bikeCtx.save();
+            bikeCtx.translate(cx, cy);
+            bikeCtx.rotate(slopeAngle);
+
+            // 도로 그리기
+            bikeCtx.fillStyle = '#94a3b8';
+            bikeCtx.fillRect(-w, 62, w * 2, 10);
+
+            const rearX = -90;
+            const frontX = 70;
+            const gearY = 10;
+
+            const rearR = bikeState.rearTeeth * 0.95;
+            const frontR = bikeState.frontTeeth * 0.95;
+
+            // 체인 그리기
+            bikeCtx.strokeStyle = '#334155';
+            bikeCtx.lineWidth = 4;
+            bikeCtx.beginPath();
+            bikeCtx.moveTo(rearX, gearY - rearR);
+            bikeCtx.lineTo(frontX, gearY - frontR);
+            bikeCtx.moveTo(rearX, gearY + rearR);
+            bikeCtx.lineTo(frontX, gearY + frontR);
+            bikeCtx.stroke();
+
+            // 뒷바퀴 외곽선
+            bikeCtx.beginPath();
+            bikeCtx.arc(rearX, gearY, 50, 0, Math.PI * 2);
+            bikeCtx.strokeStyle = '#1e293b';
+            bikeCtx.lineWidth = 5;
+            bikeCtx.stroke();
+
+            // 뒷바퀴 기어 & 페달 기어
+            drawGearShape(bikeCtx, rearX, gearY, rearR, bikeState.rearTeeth, bikeState.rearAngle, {
+                fill: '#0d9488', stroke: '#115e59', light: '#ccfbf1'
+            });
+            drawGearShape(bikeCtx, frontX, gearY, frontR, bikeState.frontTeeth, bikeState.frontAngle, {
+                fill: '#2563eb', stroke: '#1e40af', light: '#dbeafe'
+            });
+
+            // 라벨
+            bikeCtx.font = 'bold 12px "Noto Sans KR", sans-serif';
+            bikeCtx.textAlign = 'center';
+            bikeCtx.fillStyle = '#115e59';
+            bikeCtx.fillText(`뒷바퀴 (${bikeState.rearTeeth}개)`, rearX, gearY - 62);
+            bikeCtx.fillStyle = '#1e40af';
+            bikeCtx.fillText(`페달 (${bikeState.frontTeeth}개)`, frontX, gearY - 62);
+
+            bikeCtx.restore();
+        }
+
+        // ==========================================
+        // 4-5. 6단계: 자동문 (랙과 피니언) 로직
+        // ==========================================
+        function drawGearShape(ctx, x, y, radius, teeth, angle, colors) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+
+            const outerR = radius + 6;
+            const innerR = radius - 3;
+            const step = (Math.PI * 2) / teeth;
+
+            ctx.beginPath();
+            for (let i = 0; i < teeth; i++) {
+                const a1 = i * step;
+                const a2 = a1 + step * 0.25;
+                const a3 = a1 + step * 0.5;
+                const a4 = a1 + step * 0.75;
+
+                if (i === 0) ctx.moveTo(Math.cos(a1) * innerR, Math.sin(a1) * innerR);
+                else ctx.lineTo(Math.cos(a1) * innerR, Math.sin(a1) * innerR);
+
+                ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+                ctx.lineTo(Math.cos(a3) * outerR, Math.sin(a3) * outerR);
+                ctx.lineTo(Math.cos(a4) * innerR, Math.sin(a4) * innerR);
+            }
+            ctx.closePath();
+            ctx.fillStyle = colors.fill;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = colors.stroke;
+            ctx.stroke();
+
+            // 내부 원 & 살대
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 0.65, 0, Math.PI * 2);
+            ctx.fillStyle = colors.light;
+            ctx.fill();
+            ctx.stroke();
+
+            // 중심 축
+            ctx.beginPath();
+            ctx.arc(0, 0, Math.max(5, radius * 0.2), 0, Math.PI * 2);
+            ctx.fillStyle = '#334155';
+            ctx.fill();
+
+            // 회전 확인용 표시선
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(radius * 0.65, 0);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = colors.stroke;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // ==========================================
+        // 4-1. 1단계: 기어 실험실 로직
+        // ==========================================
+        function togglePlay() {
+            labState.isPlaying = !labState.isPlaying;
+            document.getElementById('play-icon').textContent = labState.isPlaying ? '⏸' : '▶';
+            document.getElementById('play-text').textContent = labState.isPlaying ? '일시정지' : '재생';
+            const btn = document.getElementById('btn-play');
+            btn.className = labState.isPlaying
+                ? 'px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-sm flex items-center gap-1.5 shadow-sm transition-all'
+                : 'px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm flex items-center gap-1.5 shadow-sm transition-all';
+        }
+
+        function toggleDirection() {
+            labState.direction *= -1;
+            document.getElementById('dir-icon').textContent = labState.direction === 1 ? '↻' : '↺';
+            document.getElementById('dir-text').textContent = labState.direction === 1 ? '시계 방향' : '반시계 방향';
+        }
+
+        function updateMotorRPM(val) {
+            labState.motorRPM = parseInt(val, 10);
+            document.getElementById('motor-rpm-val').textContent = `${labState.motorRPM} RPM`;
+        }
+
+        function setGearCount(count) {
+            labState.gearCount = count;
+            [2, 3, 4].forEach(c => {
+                const btn = document.getElementById(`count-${c}`);
+                if (btn) {
+                    btn.className = c === count
+                        ? 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all bg-white text-blue-600 shadow-sm'
+                        : 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+                }
+            });
+            if (count === 3) {
+                const badge = document.getElementById('lab-status-badge');
+                const nextBtn = document.getElementById('btn-next-lab');
+                if (badge) {
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mission-badge-pop';
+                    badge.textContent = '🎉 1단계 성공! (2단계 열림)';
+                }
+                if (nextBtn) nextBtn.classList.remove('hidden');
+                unlockNextStage('lab');
+            }
+            renderLabControls();
+        }
+
+        function setGearTeeth(idx, teeth) {
+            labState.gears[idx].teeth = teeth;
+            renderLabControls();
+        }
+
+        function renderLabControls() {
+            const container = document.getElementById('gear-controls');
+            container.innerHTML = '';
+            for (let i = 0; i < labState.gearCount; i++) {
+                const g = labState.gears[i];
+                const rpm = (labState.motorRPM * (labState.gears[0].teeth / g.teeth)).toFixed(1);
+                const dir = (i % 2 === 0 ? labState.direction : -labState.direction) === 1 ? '↻ 시계' : '↺ 반시계';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex flex-col gap-2.5';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-sm text-slate-800">${i + 1}번 기어 ${i === 0 ? '(모터)' : ''}</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${rpm} RPM · ${dir}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="setGearTeeth(${i}, 12)" class="py-1.5 rounded-lg text-xs font-bold border ${g.teeth === 12 ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">소 (12)</button>
+                        <button onclick="setGearTeeth(${i}, 24)" class="py-1.5 rounded-lg text-xs font-bold border ${g.teeth === 24 ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">중 (24)</button>
+                        <button onclick="setGearTeeth(${i}, 36)" class="py-1.5 rounded-lg text-xs font-bold border ${g.teeth === 36 ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">대 (36)</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        function drawLabSimulation() {
+            const w = gearCanvas.clientWidth;
+            const h = gearCanvas.clientHeight;
+            if (w === 0) return;
+            gearCtx.clearRect(0, 0, w, h);
+
+            const count = labState.gearCount;
+            const scale = Math.min(2.2, (w * 0.75) / (labState.gears.slice(0, count).reduce((acc, g) => acc + g.teeth, 0) * 2));
+            let totalW = 0;
+            const radii = [];
+            for (let i = 0; i < count; i++) {
+                const r = labState.gears[i].teeth * scale;
+                radii.push(r);
+                totalW += r * 2;
+            }
+
+            let curX = (w - totalW) / 2 + radii[0];
+            const cy = h / 2;
+
+            for (let i = 0; i < count; i++) {
+                const g = labState.gears[i];
+                const r = radii[i];
+                drawGearShape(gearCtx, curX, cy, r, g.teeth, g.angle, g.color);
+
+                const rpm = (labState.motorRPM * (labState.gears[0].teeth / g.teeth)).toFixed(1);
+                gearCtx.font = 'bold 12px "Noto Sans KR", sans-serif';
+                gearCtx.textAlign = 'center';
+                gearCtx.fillStyle = '#334155';
+                gearCtx.fillText(`${i + 1}번 (${g.teeth}개)`, curX, cy - r - 16);
+                gearCtx.fillStyle = '#2563eb';
+                gearCtx.fillText(`${rpm} RPM`, curX, cy + r + 24);
+
+                if (i < count - 1) {
+                    curX += r + radii[i + 1] + 5;
+                }
+            }
+        }
+
+        // ==========================================
+        // 4-2. 2단계: 시계 조립하기 로직
+        // ==========================================
+        function renderClockPartsBin() {
+            const bin = document.getElementById('parts-bin');
+            bin.innerHTML = '';
+            [10, 20, 30, 40, 60].forEach(teeth => {
+                const btn = document.createElement('button');
+                const isSel = clockState.selectedPart === teeth;
+                btn.className = `p-2.5 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all flex flex-col items-center gap-1 ${
+                    isSel ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                }`;
+                btn.innerHTML = `<span class="text-lg">⚙️</span><span>톱니 ${teeth}개</span>`;
+                btn.onclick = () => {
+                    clockState.selectedPart = teeth;
+                    document.getElementById('selected-part-label').textContent = `선택된 기어: 톱니 ${teeth}개`;
+                    renderClockPartsBin();
+                };
+                bin.appendChild(btn);
+            });
+        }
+
+        clockGearCanvas.addEventListener('click', (e) => {
+            if (!clockState.selectedPart) return;
+            const rect = clockGearCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const w = clockGearCanvas.clientWidth;
+            const slotXs = [w * 0.22, w * 0.5, w * 0.78];
+
+            let closest = 0;
+            let minD = Infinity;
+            slotXs.forEach((sx, idx) => {
+                const d = Math.abs(x - sx);
+                if (d < minD) {
+                    minD = d;
+                    closest = idx;
+                }
+            });
+
+            if (minD < 60) {
+                clockState.slots[closest] = clockState.selectedPart;
+                updateClockStatus();
+            }
+        });
+
+        function updateClockStatus() {
+            const [g1, g2, g3] = clockState.slots;
+            const badge = document.getElementById('clock-status-badge');
+            const ratioText = document.getElementById('ratio-text');
+
+            if (g1 && g2 && g3) {
+                // 2번 축에는 10개짜리 작은 기어가 고정되어 3번 축을 돌린다고 가정
+                const ratio = (g2 / g1) * (g3 / 10);
+                ratioText.textContent = `${ratio.toFixed(1)} : 1`;
+                if (Math.abs(ratio - 12) < 0.01) {
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mission-badge-pop';
+                    badge.textContent = '🎉 시계 조립 성공! (3단계 열림)';
+                    unlockNextStage('clock');
+                } else {
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700';
+                    badge.textContent = '비율이 맞지 않아요';
+                }
+            } else {
+                ratioText.textContent = '기어를 모두 끼워주세요';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500';
+                badge.textContent = '조립 중...';
+            }
+        }
+
+        function toggleClockPlay() {
+            clockState.isPlaying = !clockState.isPlaying;
+            document.getElementById('btn-clock-play').textContent = clockState.isPlaying ? '⏸ 일시정지' : '▶ 재생';
+        }
+
+        function setClockSpeed(s) {
+            clockState.speed = s;
+            [1, 10, 60].forEach(sp => {
+                const btn = document.getElementById(`speed-${sp}`);
+                btn.className = sp === s
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-sm'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
+            });
+        }
+
+        function resetClock() {
+            clockState.slots = [null, null, null];
+            clockState.minuteAngle = 0;
+            clockState.hourAngle = 0;
+            updateClockStatus();
+        }
+
+        function showClockHint() { showHint('clock'); }
+        function closeClockHint() { document.getElementById('hint-modal').classList.add('hidden'); }
+
+        function drawClockSimulation() {
+            // 시계판 그리기
+            const fw = clockFaceCanvas.clientWidth;
+            const fh = clockFaceCanvas.clientHeight;
+            if (fw > 0) {
+                clockFaceCtx.clearRect(0, 0, fw, fh);
+                const cx = fw / 2, cy = fh / 2, r = Math.min(fw, fh) * 0.42;
+
+                clockFaceCtx.beginPath();
+                clockFaceCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                clockFaceCtx.fillStyle = '#ffffff';
+                clockFaceCtx.fill();
+                clockFaceCtx.lineWidth = 4;
+                clockFaceCtx.strokeStyle = '#334155';
+                clockFaceCtx.stroke();
+
+                for (let i = 1; i <= 12; i++) {
+                    const ang = (i * Math.PI) / 6 - Math.PI / 2;
+                    clockFaceCtx.font = 'bold 13px "Noto Sans KR", sans-serif';
+                    clockFaceCtx.textAlign = 'center';
+                    clockFaceCtx.textBaseline = 'middle';
+                    clockFaceCtx.fillStyle = '#475569';
+                    clockFaceCtx.fillText(i, cx + Math.cos(ang) * (r - 18), cy + Math.sin(ang) * (r - 18));
+                }
+
+                // 시침 (빨강)
+                clockFaceCtx.save();
+                clockFaceCtx.translate(cx, cy);
+                clockFaceCtx.rotate(clockState.hourAngle);
+                clockFaceCtx.beginPath();
+                clockFaceCtx.moveTo(0, 0);
+                clockFaceCtx.lineTo(0, -r * 0.5);
+                clockFaceCtx.lineWidth = 6;
+                clockFaceCtx.lineCap = 'round';
+                clockFaceCtx.strokeStyle = '#e11d48';
+                clockFaceCtx.stroke();
+                clockFaceCtx.restore();
+
+                // 분침 (파랑)
+                clockFaceCtx.save();
+                clockFaceCtx.translate(cx, cy);
+                clockFaceCtx.rotate(clockState.minuteAngle);
+                clockFaceCtx.beginPath();
+                clockFaceCtx.moveTo(0, 0);
+                clockFaceCtx.lineTo(0, -r * 0.72);
+                clockFaceCtx.lineWidth = 4;
+                clockFaceCtx.lineCap = 'round';
+                clockFaceCtx.strokeStyle = '#2563eb';
+                clockFaceCtx.stroke();
+                clockFaceCtx.restore();
+            }
+
+            // 조립판 그리기
+            const gw = clockGearCanvas.clientWidth;
+            const gh = clockGearCanvas.clientHeight;
+            if (gw > 0) {
+                clockGearCtx.clearRect(0, 0, gw, gh);
+                const slotXs = [gw * 0.22, gw * 0.5, gw * 0.78];
+                const labels = ['1번: 분침 축', '2번: 중간 축', '3번: 시침 축'];
+                const cy = gh / 2;
+
+                slotXs.forEach((sx, i) => {
+                    clockGearCtx.beginPath();
+                    clockGearCtx.arc(sx, cy, 14, 0, Math.PI * 2);
+                    clockGearCtx.fillStyle = '#cbd5e1';
+                    clockGearCtx.fill();
+
+                    const teeth = clockState.slots[i];
+                    if (teeth) {
+                        const r = Math.min(48, teeth * 0.9);
+                        drawGearShape(clockGearCtx, sx, cy, r, teeth, clockState.angles[i], {
+                            fill: i === 0 ? '#3b82f6' : i === 1 ? '#10b981' : '#f43f5e',
+                            stroke: i === 0 ? '#1d4ed8' : i === 1 ? '#047857' : '#be123c',
+                            light: '#f8fafc'
+                        });
+                        if (i === 1) {
+                            drawGearShape(clockGearCtx, sx, cy, 14, 10, clockState.angles[i], {
+                                fill: '#f59e0b', stroke: '#b45309', light: '#fef3c7'
+                            });
+                        }
+                    } else {
+                        clockGearCtx.setLineDash([4, 4]);
+                        clockGearCtx.beginPath();
+                        clockGearCtx.arc(sx, cy, 32, 0, Math.PI * 2);
+                        clockGearCtx.strokeStyle = '#94a3b8';
+                        clockGearCtx.stroke();
+                        clockGearCtx.setLineDash([]);
+                    }
+
+                    clockGearCtx.font = 'bold 12px "Noto Sans KR", sans-serif';
+                    clockGearCtx.textAlign = 'center';
+                    clockGearCtx.fillStyle = '#334155';
+                    clockGearCtx.fillText(labels[i], sx, gh - 16);
+                });
+            }
+        }
+
+        // ==========================================
+        // 4-3. 3단계(선풍기) & 4단계(크레인) 공통/개별 로직
+        // ==========================================
+        function renderMissionPartsBin(type) {
+            const bin = document.getElementById(`${type}-parts-bin`);
+            bin.innerHTML = '';
+            const state = type === 'fan' ? fanState : craneState;
+            [10, 20, 30, 40, 60].forEach(teeth => {
+                const btn = document.createElement('button');
+                const isSel = state.selectedPart === teeth;
+                btn.className = `p-2.5 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all flex flex-col items-center gap-1 ${
+                    isSel ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                }`;
+                btn.innerHTML = `<span class="text-lg">⚙️</span><span>톱니 ${teeth}개</span>`;
+                btn.onclick = () => {
+                    state.selectedPart = teeth;
+                    document.getElementById(`${type}-selected-label`).textContent = `선택된 기어: 톱니 ${teeth}개`;
+                    renderMissionPartsBin(type);
+                };
+                bin.appendChild(btn);
+            });
+        }
+
+        fanGearCanvas.addEventListener('click', (e) => handleMissionCanvasClick(e, 'fan', fanGearCanvas, fanState));
+        craneGearCanvas.addEventListener('click', (e) => handleMissionCanvasClick(e, 'crane', craneGearCanvas, craneState));
+
+        function handleMissionCanvasClick(e, type, cvs, state) {
+            if (!state.selectedPart) return;
+            const rect = cvs.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const w = cvs.clientWidth;
+            const slotXs = [w * 0.32, w * 0.68];
+            const closest = Math.abs(x - slotXs[0]) < Math.abs(x - slotXs[1]) ? 0 : 1;
+            state.slots[closest] = state.selectedPart;
+            updateMissionStatus(type);
+        }
+
+        function updateMissionStatus(type) {
+            const state = type === 'fan' ? fanState : craneState;
+            const [g1, g2] = state.slots;
+            const badge = document.getElementById(`${type}-status-badge`);
+            const ratioText = document.getElementById(`${type}-ratio-text`);
+
+            if (g1 && g2) {
+                if (type === 'fan') {
+                    const speedRatio = g1 / g2;
+                    ratioText.textContent = `${speedRatio.toFixed(1)}배`;
+                    if (speedRatio >= 3) {
+                        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mission-badge-pop';
+                        badge.textContent = '🎉 시원한 바람 성공! (4단계 열림)';
+                        unlockNextStage('fan');
+                    } else {
+                        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700';
+                        badge.textContent = '조금 더 빠르게!';
+                    }
+                } else {
+                    const forceRatio = g2 / g1;
+                    ratioText.textContent = `${forceRatio.toFixed(1)}배`;
+                    if (forceRatio >= 3) {
+                        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mission-badge-pop';
+                        badge.textContent = '🎉 무거운 짐 들기 성공! (5단계 열림)';
+                        unlockNextStage('crane');
+                    } else {
+                        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
+                        badge.textContent = '힘이 부족해요!';
+                    }
+                }
+            } else {
+                ratioText.textContent = '기어를 모두 끼워주세요';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500';
+                badge.textContent = '조립 중...';
+            }
+        }
+
+        function toggleFanPlay() {
+            fanState.isPlaying = !fanState.isPlaying;
+            document.getElementById('btn-fan-play').textContent = fanState.isPlaying ? '⏸ 일시정지' : '▶ 재생';
+        }
+
+        function resetFan() {
+            fanState.slots = [null, null];
+            fanState.angles = [0, 0];
+            fanState.bladeAngle = 0;
+            updateMissionStatus('fan');
+        }
+
+        function toggleCranePlay() {
+            craneState.isPlaying = !craneState.isPlaying;
+            document.getElementById('btn-crane-play').textContent = craneState.isPlaying ? '⏸ 일시정지' : '▶ 재생';
+        }
+
+        function resetCrane() {
+            craneState.slots = [null, null];
+            craneState.angles = [0, 0];
+            craneState.liftProgress = 0;
+            updateMissionStatus('crane');
+        }
+
+        function drawMissionSimulation(type) {
+            const state = type === 'fan' ? fanState : craneState;
+            const faceCvs = type === 'fan' ? fanFaceCanvas : craneFaceCanvas;
+            const faceCtx = type === 'fan' ? fanFaceCtx : craneFaceCtx;
+            const gearCvs = type === 'fan' ? fanGearCanvas : craneGearCanvas;
+            const gearC = type === 'fan' ? fanGearCtx : craneGearCtx;
+
+            const fw = faceCvs.clientWidth, fh = faceCvs.clientHeight;
+            if (fw > 0) {
+                faceCtx.clearRect(0, 0, fw, fh);
+                const cx = fw / 2, cy = fh / 2;
+
+                if (type === 'fan') {
+                    // 선풍기 기둥 및 받침
+                    faceCtx.fillStyle = '#64748b';
+                    faceCtx.fillRect(cx - 8, cy, 16, fh / 2 - 20);
+                    faceCtx.fillRect(cx - 40, fh - 26, 80, 12);
+
+                    // 선풍기 날개
+                    faceCtx.save();
+                    faceCtx.translate(cx, cy - 10);
+                    faceCtx.rotate(fanState.bladeAngle);
+                    for (let i = 0; i < 3; i++) {
+                        faceCtx.rotate((Math.PI * 2) / 3);
+                        faceCtx.beginPath();
+                        faceCtx.ellipse(0, -34, 14, 34, 0, 0, Math.PI * 2);
+                        faceCtx.fillStyle = '#06b6d4';
+                        faceCtx.fill();
+                        faceCtx.strokeStyle = '#0e7490';
+                        faceCtx.lineWidth = 2;
+                        faceCtx.stroke();
+                    }
+                    faceCtx.beginPath();
+                    faceCtx.arc(0, 0, 12, 0, Math.PI * 2);
+                    faceCtx.fillStyle = '#334155';
+                    faceCtx.fill();
+                    faceCtx.restore();
+                } else {
+                    // 크레인
+                    faceCtx.strokeStyle = '#64748b';
+                    faceCtx.lineWidth = 6;
+                    faceCtx.beginPath();
+                    faceCtx.moveTo(40, fh - 20);
+                    faceCtx.lineTo(40, 30);
+                    faceCtx.lineTo(cx + 20, 30);
+                    faceCtx.stroke();
+
+                    const boxY = (fh - 70) - craneState.liftProgress * 110;
+                    faceCtx.strokeStyle = '#334155';
+                    faceCtx.lineWidth = 2;
+                    faceCtx.beginPath();
+                    faceCtx.moveTo(cx, 30);
+                    faceCtx.lineTo(cx, boxY);
+                    faceCtx.stroke();
+
+                    faceCtx.fillStyle = '#f59e0b';
+                    faceCtx.fillRect(cx - 28, boxY, 56, 48);
+                    faceCtx.strokeRect(cx - 28, boxY, 56, 48);
+                    faceCtx.fillStyle = '#ffffff';
+                    faceCtx.font = 'bold 12px "Noto Sans KR", sans-serif';
+                    faceCtx.textAlign = 'center';
+                    faceCtx.fillText('100kg', cx, boxY + 28);
+                }
+            }
+
+            // 조립판
+            const gw = gearCvs.clientWidth, gh = gearCvs.clientHeight;
+            if (gw > 0) {
+                gearC.clearRect(0, 0, gw, gh);
+                const slotXs = [gw * 0.32, gw * 0.68];
+                const labels = type === 'fan' ? ['1번: 손잡이', '2번: 선풍기 날개'] : ['1번: 모터', '2번: 도르래'];
+                const cy = gh / 2;
+
+                slotXs.forEach((sx, i) => {
+                    gearC.beginPath();
+                    gearC.arc(sx, cy, 12, 0, Math.PI * 2);
+                    gearC.fillStyle = '#cbd5e1';
+                    gearC.fill();
+
+                    const teeth = state.slots[i];
+                    if (teeth) {
+                        const r = Math.min(54, teeth * 0.95);
+                        drawGearShape(gearC, sx, cy, r, teeth, state.angles[i], {
+                            fill: i === 0 ? '#3b82f6' : (type === 'fan' ? '#06b6d4' : '#f59e0b'),
+                            stroke: i === 0 ? '#1d4ed8' : (type === 'fan' ? '#0e7490' : '#b45309'),
+                            light: '#f8fafc'
+                        });
+                    } else {
+                        gearC.setLineDash([4, 4]);
+                        gearC.beginPath();
+                        gearC.arc(sx, cy, 34, 0, Math.PI * 2);
+                        gearC.strokeStyle = '#94a3b8';
+                        gearC.stroke();
+                        gearC.setLineDash([]);
+                    }
+                    gearC.font = 'bold 12px "Noto Sans KR", sans-serif';
+                    gearC.textAlign = 'center';
+                    gearC.fillStyle = '#334155';
+                    gearC.fillText(labels[i], sx, gh - 16);
+                });
+            }
+        }
+
+        function showHint(type) {
+            const title = document.getElementById('hint-modal-title');
+            const body = document.getElementById('hint-modal-body');
+            if (type === 'clock') {
+                title.textContent = '시계 조립 힌트';
+                body.innerHTML = '1. <strong>분침 축(1번)</strong>에는 가장 작은 기어(<strong>10개</strong>)를 끼우세요.<br><br>2. <strong>중간 축(2번)</strong>과 <strong>시침 축(3번)</strong>에서 총 <strong>12배</strong> 느려져야 해요. (예: 10 → 30 → 40)';
+            } else if (type === 'fan') {
+                title.textContent = '선풍기 미션 힌트';
+                body.innerHTML = '속도를 빠르게 하려면 <strong>1번 축에 큰 기어</strong>(예: 60개), <strong>2번 축에 작은 기어</strong>(예: 10개 또는 20개)를 끼워보세요!';
+            } else {
+                title.textContent = '크레인 미션 힌트';
+                body.innerHTML = '힘을 세게 하려면 <strong>1번 축에 작은 기어</strong>(예: 10개 또는 20개), <strong>2번 축에 큰 기어</strong>(예: 60개)를 끼워보세요!';
+            }
+            document.getElementById('hint-modal').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 4-4. 5단계: 자동문 (랙과 피니언) 로직
+        // ==========================================
+        function setDoorAction(dir) {
+            doorState.direction = dir;
+            const badge = document.getElementById('door-status-badge');
+            if (dir === 1) {
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700';
+                badge.textContent = '🔓 문 열리는 중...';
+            } else if (dir === -1) {
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
+                badge.textContent = '🔒 문 닫히는 중...';
+            } else {
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+                badge.textContent = '⏹ 정지 상태';
+            }
+        }
+
+        function setDoorPinion(teeth) {
+            doorState.pinionTeeth = teeth;
+            [10, 16, 24].forEach(t => {
+                const btn = document.getElementById(`pinion-${t}`);
+                btn.className = t === teeth
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-sm'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+            });
+            const speedDesc = teeth === 10 ? '느린 속도' : teeth === 16 ? '보통 속도' : '빠른 속도';
+            document.getElementById('door-speed-info').textContent = `현재 피니언: 톱니 ${teeth}개 (${speedDesc})`;
+        }
+
+        function drawDoorSimulation() {
+            const w = doorCanvas.clientWidth;
+            const h = doorCanvas.clientHeight;
+            if (w === 0) return;
+            doorCtx.clearRect(0, 0, w, h);
+
+            const frameW = Math.min(240, w * 0.35);
+            const frameH = h * 0.6;
+            const frameX = w / 2 - frameW / 2;
+            const frameY = h * 0.32;
+
+            // 문틀
+            doorCtx.fillStyle = '#e2e8f0';
+            doorCtx.fillRect(frameX, frameY, frameW, frameH);
+            doorCtx.strokeStyle = '#94a3b8';
+            doorCtx.lineWidth = 3;
+            doorCtx.strokeRect(frameX, frameY, frameW, frameH);
+
+            // 문짝 (열릴수록 오른쪽으로 이동)
+            const doorX = frameX + doorState.doorProgress * (frameW * 0.92);
+            doorCtx.fillStyle = 'rgba(99, 102, 241, 0.85)';
+            doorCtx.fillRect(doorX, frameY, frameW, frameH);
+            doorCtx.strokeStyle = '#4338ca';
+            doorCtx.strokeRect(doorX, frameY, frameW, frameH);
+
+            // 랙 (문짝 위쪽에 부착)
+            const rackY = frameY - 14;
+            const rackW = frameW;
+            doorCtx.fillStyle = '#f59e0b';
+            doorCtx.fillRect(doorX, rackY, rackW, 14);
+            doorCtx.strokeStyle = '#b45309';
+            doorCtx.lineWidth = 2;
+            doorCtx.strokeRect(doorX, rackY, rackW, 14);
+            for (let tx = doorX + 6; tx < doorX + rackW - 10; tx += 14) {
+                doorCtx.fillRect(tx, rackY - 7, 8, 7);
+                doorCtx.strokeRect(tx, rackY - 7, 8, 7);
+            }
+
+            // 피니언 (문틀 오른쪽 가장자리에 고정)
+            const pinionR = doorState.pinionTeeth * 1.4;
+            const pinionX = frameX + frameW;
+            const pinionY = rackY - pinionR - 5;
+            drawGearShape(doorCtx, pinionX, pinionY, pinionR, doorState.pinionTeeth, doorState.pinionAngle, {
+                fill: '#4f46e5', stroke: '#312e81', light: '#e0e7ff'
+            });
+
+            doorCtx.font = 'bold 12px "Noto Sans KR", sans-serif';
+            doorCtx.textAlign = 'left';
+            doorCtx.fillStyle = '#312e81';
+            doorCtx.fillText('← 피니언 (고정)', pinionX + pinionR + 10, pinionY + 4);
+            doorCtx.fillStyle = '#b45309';
+            doorCtx.fillText('랙 (일자 기어)', doorX + 10, rackY - 14);
+        }
+
+        // ==========================================
+        // 4-5. 6단계: 자동차 조향장치 (랙과 피니언) 로직
+        // ==========================================
+        function setSteeringValue(val) {
+            steeringState.value = parseFloat(val);
+            const slider = document.getElementById('steering-slider');
+            if (slider) slider.value = steeringState.value;
+
+            const deg = Math.round(steeringState.value * 35);
+            document.getElementById('steering-angle-val').textContent = `${deg > 0 ? '+' : ''}${deg}°`;
+
+            const badge = document.getElementById('steering-status-badge');
+            if (steeringState.value < -0.1) {
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
+                badge.textContent = '↰ 좌회전 중';
+            } else if (steeringState.value > 0.1) {
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
+                badge.textContent = '↱ 우회전 중';
+            } else {
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+                badge.textContent = '⬆ 직진 상태';
+            }
+        }
+
+        function drawSteeringSimulation() {
+            const w = steeringCanvas.clientWidth;
+            const h = steeringCanvas.clientHeight;
+            if (w === 0) return;
+            steeringCtx.clearRect(0, 0, w, h);
+
+            const cx = w / 2;
+            const rackY = h * 0.58;
+            const wheelY = h * 0.52;
+            const wheelOffset = Math.min(180, w * 0.34);
+            const wheelAngle = steeringState.value * 0.55;
+
+            [-1, 1].forEach(side => {
+                const wx = cx + side * wheelOffset;
+                steeringCtx.save();
+                steeringCtx.translate(wx, wheelY);
+                steeringCtx.rotate(wheelAngle);
+
+                steeringCtx.fillStyle = '#1e293b';
+                steeringCtx.beginPath();
+                steeringCtx.roundRect(-18, -42, 36, 84, 10);
+                steeringCtx.fill();
+
+                steeringCtx.strokeStyle = '#475569';
+                steeringCtx.lineWidth = 2;
+                for (let ty = -26; ty <= 26; ty += 13) {
+                    steeringCtx.beginPath();
+                    steeringCtx.moveTo(-12, ty);
+                    steeringCtx.lineTo(12, ty);
+                    steeringCtx.stroke();
+                }
+
+                steeringCtx.strokeStyle = '#10b981';
+                steeringCtx.lineWidth = 3;
+                steeringCtx.beginPath();
+                steeringCtx.moveTo(0, -50);
+                steeringCtx.lineTo(0, -68);
+                steeringCtx.moveTo(-6, -60);
+                steeringCtx.lineTo(0, -68);
+                steeringCtx.lineTo(6, -60);
+                steeringCtx.stroke();
+
+                steeringCtx.restore();
+            });
+
+            const rackShift = -steeringState.value * 36;
+            const rackW = Math.min(200, w * 0.36);
+            const rackX = cx - rackW / 2 + rackShift;
+
+            steeringCtx.strokeStyle = '#64748b';
+            steeringCtx.lineWidth = 6;
+            steeringCtx.lineCap = 'round';
+            steeringCtx.beginPath();
+            steeringCtx.moveTo(cx - wheelOffset + 12, wheelY + 22);
+            steeringCtx.lineTo(rackX, rackY + 7);
+            steeringCtx.moveTo(cx + wheelOffset - 12, wheelY + 22);
+            steeringCtx.lineTo(rackX + rackW, rackY + 7);
+            steeringCtx.stroke();
+
+            steeringCtx.fillStyle = '#f59e0b';
+            steeringCtx.fillRect(rackX, rackY, rackW, 14);
+            steeringCtx.strokeStyle = '#b45309';
+            steeringCtx.lineWidth = 2;
+            steeringCtx.strokeRect(rackX, rackY, rackW, 14);
+
+            for (let tx = rackX + 6; tx < rackX + rackW - 10; tx += 14) {
+                steeringCtx.fillRect(tx, rackY - 7, 8, 7);
+                steeringCtx.strokeRect(tx, rackY - 7, 8, 7);
+            }
+
+            const pinionR = 26;
+            const pinionY = rackY - pinionR - 5;
+            const pinionAngle = steeringState.value * 1.6;
+            drawGearShape(steeringCtx, cx, pinionY, pinionR, 14, pinionAngle, {
+                fill: '#10b981', stroke: '#047857', light: '#d1fae5'
+            });
+
+            const handleY = pinionY - 68;
+            steeringCtx.strokeStyle = '#94a3b8';
+            steeringCtx.lineWidth = 4;
+            steeringCtx.beginPath();
+            steeringCtx.moveTo(cx, pinionY);
+            steeringCtx.lineTo(cx, handleY);
+            steeringCtx.stroke();
+
+            steeringCtx.save();
+            steeringCtx.translate(cx, handleY);
+            steeringCtx.rotate(pinionAngle);
+            steeringCtx.beginPath();
+            steeringCtx.arc(0, 0, 28, 0, Math.PI * 2);
+            steeringCtx.lineWidth = 6;
+            steeringCtx.strokeStyle = '#334155';
+            steeringCtx.stroke();
+            steeringCtx.beginPath();
+            steeringCtx.moveTo(-26, 0);
+            steeringCtx.lineTo(26, 0);
+            steeringCtx.moveTo(0, 0);
+            steeringCtx.lineTo(0, 26);
+            steeringCtx.lineWidth = 4;
+            steeringCtx.stroke();
+            steeringCtx.restore();
+
+            steeringCtx.font = 'bold 12px "Noto Sans KR", sans-serif';
+            steeringCtx.textAlign = 'center';
+            steeringCtx.fillStyle = '#334155';
+            steeringCtx.fillText('운전대 (핸들)', cx, handleY - 38);
+            steeringCtx.fillStyle = '#047857';
+            steeringCtx.fillText('피니언', cx + 48, pinionY + 4);
+            steeringCtx.fillStyle = '#b45309';
+            steeringCtx.fillText('랙 (좌우 이동)', cx, rackY + 34);
+        }
+
+        // ==========================================
+        // 5. 애니메이션 루프 & 초기화
+        // ==========================================
+        let lastTime = performance.now();
+        function animate(now) {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+
+            if (currentMode === 'lab') {
+                if (labState.isPlaying) {
+                    const baseSpeed = (labState.motorRPM / 60) * Math.PI * 2 * dt * labState.direction;
+                    for (let i = 0; i < labState.gearCount; i++) {
+                        const dir = i % 2 === 0 ? 1 : -1;
+                        labState.gears[i].angle += baseSpeed * (labState.gears[0].teeth / labState.gears[i].teeth) * dir;
+                    }
+                }
+                drawLabSimulation();
+            } else if (currentMode === 'clock') {
+                if (clockState.isPlaying && clockState.slots[0] && clockState.slots[1] && clockState.slots[2]) {
+                    const [g1, g2, g3] = clockState.slots;
+                    const baseSpeed = 0.5 * clockState.speed * dt;
+                    clockState.angles[0] += baseSpeed;
+                    clockState.angles[1] -= baseSpeed * (g1 / g2);
+                    clockState.angles[2] += baseSpeed * (g1 / g2) * (10 / g3);
+                    clockState.minuteAngle += baseSpeed;
+                    clockState.hourAngle += baseSpeed * (g1 / g2) * (10 / g3);
+                }
+                drawClockSimulation();
+            } else if (currentMode === 'fan') {
+                if (fanState.isPlaying && fanState.slots[0] && fanState.slots[1]) {
+                    const [g1, g2] = fanState.slots;
+                    const baseSpeed = 1.5 * dt;
+                    fanState.angles[0] += baseSpeed;
+                    fanState.angles[1] -= baseSpeed * (g1 / g2);
+                    fanState.bladeAngle -= baseSpeed * (g1 / g2);
+                }
+                drawMissionSimulation('fan');
+            } else if (currentMode === 'crane') {
+                if (craneState.isPlaying && craneState.slots[0] && craneState.slots[1]) {
+                    const [g1, g2] = craneState.slots;
+                    const baseSpeed = 1.5 * dt;
+                    craneState.angles[0] += baseSpeed;
+                    craneState.angles[1] -= baseSpeed * (g1 / g2);
+                    if (g2 / g1 >= 3 && craneState.liftProgress < 1) {
+                        craneState.liftProgress = Math.min(1, craneState.liftProgress + 0.25 * dt);
+                    }
+                }
+                drawMissionSimulation('crane');
+            } else if (currentMode === 'bike') {
+                const ratio = bikeState.frontTeeth / bikeState.rearTeeth;
+                // 오르막에서 무거운 기어면 느리게 회전
+                const effort = (bikeState.terrain === 'hill' && ratio >= 1) ? 0.35 : 1.0;
+                const pedalSpeed = 1.6 * effort * dt;
+                bikeState.frontAngle += pedalSpeed;
+                bikeState.rearAngle += pedalSpeed * ratio;
+                drawBikeSimulation();
+            } else if (currentMode === 'door') {
+                if (doorState.direction !== 0) {
+                    const speed = (doorState.pinionTeeth / 16) * 0.35 * dt * doorState.direction;
+                    const nextProgress = Math.max(0, Math.min(1, doorState.doorProgress + speed));
+                    if (nextProgress !== doorState.doorProgress) {
+                        doorState.doorProgress = nextProgress;
+                        doorState.pinionAngle += speed * 6;
+                    }
+                    if (doorState.doorProgress >= 0.95 && !completedStages.has('door')) {
+                        const badge = document.getElementById('door-status-badge');
+                        if (doorState.pinionTeeth === 24) {
+                            if (badge) {
+                                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mission-badge-pop';
+                                badge.textContent = '🎉 정답! 가장 빠른 자동문 성공! (7단계 열림)';
+                            }
+                            unlockNextStage('door');
+                        } else {
+                            if (badge) {
+                                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700';
+                                badge.textContent = '🐢 문이 열렸지만 조금 느려요! 더 큰 피니언을 골라보세요';
+                            }
+                        }
+                    }
+                }
+                drawDoorSimulation();
+            } else if (currentMode === 'steering') {
+                drawSteeringSimulation();
+                if (Math.abs(steeringState.value) >= 0.5) {
+                    unlockNextStage('steering');
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function() {
+            resizeCanvases();
+            renderLabControls();
+            renderClockPartsBin();
+            renderMissionPartsBin('fan');
+            renderMissionPartsBin('crane');
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>
